@@ -1,0 +1,121 @@
+(node:10788) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+AutoLoc - Tests VehiculeController
+
+→ 1. Ajouter un véhicule (POST)
+  POST http://localhost:8082/vehicules/ajouter  
+  200 OK ★ 294ms time ★ 457B↑ 332B↓ size ★ 9↑ 5↓ headers ★ 0 cookies
+  ┌ ↑ raw ★ 160B
+  │ {
+  │   "immatriculation": "123 TUN 4567",
+  │   "marque": "Renault",
+  │   "modele": "Clio",
+  │   "categorie": "CITADINE",
+  │   "tarifJournalier": 80,
+  │   "statut": "DISPONIBLE"
+  │ }
+  └ 
+  ┌ ↓ application/json ★ text ★ json ★ utf8 ★ 175B
+  │ {"id":1,"immatriculation":"123 TUN 4567","marque":"Ren
+  │ ault","modele":"Clio","categorie":"CITADINE","tarifJou
+  │ rnalier":80,"statut":"DISPONIBLE","equipements":null,"
+  │ agence":null}
+  └
+  prepare   wait   dns-lookup   tcp-handshake   transfer-start   download   process   total 
+  6ms       8ms    5ms          1ms             273ms            4ms        265µs     299ms 
+
+  √  Statut 200 OK
+  √  Véhicule créé avec id 1
+
+→ 2. Modifier un véhicule (PUT)
+  PUT http://localhost:8082/vehicules/modifier  
+  200 OK ★ 82ms time ★ 468B↑ 330B↓ size ★ 9↑ 5↓ headers ★ 0 cookies
+  ┌ ↑ raw ★ 171B
+  │ {
+  │   "id": 1,
+  │   "immatriculation": "123 TUN 4567",
+  │   "marque": "Renault",
+  │   "modele": "Clio",
+  │   "categorie": "CITADINE",
+  │   "tarifJournalier": 90,
+  │   "statut": "DISPONIBLE"
+  │ }
+  └ 
+  ┌ ↓ application/json ★ text ★ json ★ utf8 ★ 173B
+  │ {"id":1,"immatriculation":"123 TUN 4567","marque":"Ren
+  │ ault","modele":"Clio","categorie":"CITADINE","tarifJou
+  │ rnalier":90,"statut":"DISPONIBLE","equipements":[],"ag
+  │ ence":null}
+  └
+  prepare   wait    dns-lookup   tcp-handshake   transfer-start   download   process   total 
+  610µs     504µs   (cache)      (cache)         79ms             882µs      57µs      81ms  
+
+  √  Statut 200 OK
+  √  Tarif passé de 80 à 90
+
+→ 3. Afficher tous les véhicules (GET)
+  GET http://localhost:8082/vehicules/all  
+  200 OK ★ 154ms time ★ 239B↑ 335B↓ size ★ 7↑ 5↓ headers ★ 0 cookies
+  ┌ ↓ application/json ★ text ★ json ★ utf8 ★ 178B
+  │ [{"id":1,"immatriculation":"123 TUN 4567","marque":"Re
+  │ nault","modele":"Clio","categorie":"CITADINE","tarifJo
+  │ urnalier":90.00,"statut":"DISPONIBLE","equipements":[]
+  │ ,"agence":null}]
+  └
+  prepare   wait    dns-lookup   tcp-handshake   transfer-start   download   process   total 
+  651µs     278µs   (cache)      (cache)         153ms            553µs      39µs      154ms 
+
+  √  Statut 200 OK
+  √  La liste contient le tarif modifié (90)
+
+→ 4. Afficher un véhicule par id (GET)
+  GET http://localhost:8082/vehicules/1  
+  200 OK ★ 9ms time ★ 237B↑ 333B↓ size ★ 7↑ 5↓ headers ★ 0 cookies
+  ┌ ↓ application/json ★ text ★ json ★ utf8 ★ 176B
+  │ {"id":1,"immatriculation":"123 TUN 4567","marque":"Ren
+  │ ault","modele":"Clio","categorie":"CITADINE","tarifJou
+  │ rnalier":90.00,"statut":"DISPONIBLE","equipements":[],
+  │ "agence":null}
+  └
+  prepare   wait    dns-lookup   tcp-handshake   transfer-start   download   process   total 
+  373µs     216µs   (cache)      (cache)         7ms              465µs      31µs      8ms   
+
+  √  Statut 200 OK
+  √  Véhicule d'id 1 renvoyé
+
+→ 5. Supprimer un véhicule (DELETE)
+  DELETE http://localhost:8082/vehicules/supprimer/1  
+  200 OK ★ 21ms time ★ 250B↑ 123B↓ size ★ 7↑ 4↓ headers ★ 0 cookies
+  ↓ text/plain ★ text ★ plain ★ utf8
+
+  prepare   wait    dns-lookup   tcp-handshake   transfer-start   download   process   total 
+  348µs     200µs   (cache)      (cache)         20ms             439µs      48µs      21ms  
+
+  √  Statut 200 OK
+  √  Réponse vide
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                  5 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                  5 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  0 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                 10 │                  0 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 985ms                                         │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 702B (approx)                                │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 112ms [min: 9ms, max: 294ms, s.d.: 104ms]  │
+├───────────────────────────────────────────────────────────────────┤
+│ average DNS lookup time: 5ms [min: 5ms, max: 5ms, s.d.: 0µs]      │
+├───────────────────────────────────────────────────────────────────┤
+│ average first byte time: 106ms [min: 7ms, max: 273ms, s.d.: 98ms] │
+└───────────────────────────────────────────────────────────────────┘

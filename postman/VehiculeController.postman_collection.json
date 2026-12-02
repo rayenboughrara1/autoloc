@@ -1,0 +1,61 @@
+{
+  "info": {
+    "name": "AutoLoc - Tests VehiculeController",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8082" }
+  ],
+  "item": [
+    {
+      "name": "1. Ajouter un véhicule (POST)",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Statut 200 OK', () => pm.response.to.have.status(200));",
+        "pm.test('Véhicule créé avec id 1', () => pm.expect(pm.response.json().id).to.eql(1));"
+      ]}}],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/vehicules/ajouter",
+        "body": { "mode": "raw", "raw": "{\n  \"immatriculation\": \"123 TUN 4567\",\n  \"marque\": \"Renault\",\n  \"modele\": \"Clio\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 80,\n  \"statut\": \"DISPONIBLE\"\n}" }
+      }
+    },
+    {
+      "name": "2. Modifier un véhicule (PUT)",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Statut 200 OK', () => pm.response.to.have.status(200));",
+        "pm.test('Tarif passé de 80 à 90', () => pm.expect(pm.response.json().tarifJournalier).to.eql(90));"
+      ]}}],
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/vehicules/modifier",
+        "body": { "mode": "raw", "raw": "{\n  \"id\": 1,\n  \"immatriculation\": \"123 TUN 4567\",\n  \"marque\": \"Renault\",\n  \"modele\": \"Clio\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 90,\n  \"statut\": \"DISPONIBLE\"\n}" }
+      }
+    },
+    {
+      "name": "3. Afficher tous les véhicules (GET)",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Statut 200 OK', () => pm.response.to.have.status(200));",
+        "pm.test('La liste contient le tarif modifié (90)', () => pm.expect(pm.response.json()[0].tarifJournalier).to.eql(90));"
+      ]}}],
+      "request": { "method": "GET", "url": "{{baseUrl}}/vehicules/all" }
+    },
+    {
+      "name": "4. Afficher un véhicule par id (GET)",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Statut 200 OK', () => pm.response.to.have.status(200));",
+        "pm.test('Véhicule d\\'id 1 renvoyé', () => pm.expect(pm.response.json().id).to.eql(1));"
+      ]}}],
+      "request": { "method": "GET", "url": "{{baseUrl}}/vehicules/1" }
+    },
+    {
+      "name": "5. Supprimer un véhicule (DELETE)",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Statut 200 OK', () => pm.response.to.have.status(200));",
+        "pm.test('Réponse vide', () => pm.expect(pm.response.text()).to.eql(''));"
+      ]}}],
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/vehicules/supprimer/1" }
+    }
+  ]
+}

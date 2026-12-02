@@ -1,0 +1,1744 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "99bb3ecb-c1c0-4e0c-8adc-6d45b4843853",
+        "name": "1. Ajouter un véhicule (POST)",
+        "request": {
+          "url": {
+            "path": [
+              "vehicules",
+              "ajouter"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"immatriculation\": \"123 TUN 4567\",\n  \"marque\": \"Renault\",\n  \"modele\": \"Clio\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 80,\n  \"statut\": \"DISPONIBLE\"\n}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "24c9b769-66e1-4f2e-ab2b-224779bdf185",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Statut 200 OK', () => pm.response.to.have.status(200));",
+                "pm.test('Véhicule créé avec id 1', () => pm.expect(pm.response.json().id).to.eql(1));"
+              ],
+              "_lastExecutionId": "e1c54b29-271f-49d0-a6e7-8aa5430ca7ab"
+            }
+          }
+        ]
+      },
+      {
+        "id": "263778f9-d973-41dc-83d1-0d610a0739af",
+        "name": "2. Modifier un véhicule (PUT)",
+        "request": {
+          "url": {
+            "path": [
+              "vehicules",
+              "modifier"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"id\": 1,\n  \"immatriculation\": \"123 TUN 4567\",\n  \"marque\": \"Renault\",\n  \"modele\": \"Clio\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 90,\n  \"statut\": \"DISPONIBLE\"\n}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "1a41eb9b-d612-481c-b706-60c1d869a0f3",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Statut 200 OK', () => pm.response.to.have.status(200));",
+                "pm.test('Tarif passé de 80 à 90', () => pm.expect(pm.response.json().tarifJournalier).to.eql(90));"
+              ],
+              "_lastExecutionId": "258044a7-631f-4023-b9fe-20694fefdddd"
+            }
+          }
+        ]
+      },
+      {
+        "id": "11a69355-1b13-43a8-8198-768a661c4018",
+        "name": "3. Afficher tous les véhicules (GET)",
+        "request": {
+          "url": {
+            "path": [
+              "vehicules",
+              "all"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "80a961bf-2b98-4ff2-b36a-d308952eeb1e",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Statut 200 OK', () => pm.response.to.have.status(200));",
+                "pm.test('La liste contient le tarif modifié (90)', () => pm.expect(pm.response.json()[0].tarifJournalier).to.eql(90));"
+              ],
+              "_lastExecutionId": "1573eb5f-feab-4639-aa24-9d0037018f88"
+            }
+          }
+        ]
+      },
+      {
+        "id": "e93a790f-63d1-4ec1-85e1-bb3ad68c4ff9",
+        "name": "4. Afficher un véhicule par id (GET)",
+        "request": {
+          "url": {
+            "path": [
+              "vehicules",
+              "1"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "d3baf457-7037-46c4-8c6b-2624749af5eb",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Statut 200 OK', () => pm.response.to.have.status(200));",
+                "pm.test('Véhicule d\\'id 1 renvoyé', () => pm.expect(pm.response.json().id).to.eql(1));"
+              ],
+              "_lastExecutionId": "0e64220e-61c4-43bf-9988-fd14c80153c7"
+            }
+          }
+        ]
+      },
+      {
+        "id": "5fd56f26-d908-4f41-b5b6-aead2b69d170",
+        "name": "5. Supprimer un véhicule (DELETE)",
+        "request": {
+          "url": {
+            "path": [
+              "vehicules",
+              "supprimer",
+              "1"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "DELETE"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "2a556718-740c-4230-aa98-e4d9a50fda58",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Statut 200 OK', () => pm.response.to.have.status(200));",
+                "pm.test('Réponse vide', () => pm.expect(pm.response.text()).to.eql(''));"
+              ],
+              "_lastExecutionId": "3ad75947-1b2f-4a6b-bb00-87c9c889fcf3"
+            }
+          }
+        ]
+      }
+    ],
+    "event": [],
+    "variable": [
+      {
+        "type": "any",
+        "value": "http://localhost:8082",
+        "key": "baseUrl"
+      }
+    ],
+    "info": {
+      "_postman_id": "86b67ae3-ca40-413b-99b5-dcf5a15dd189",
+      "name": "AutoLoc - Tests VehiculeController",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    }
+  },
+  "environment": {
+    "id": "62fd6308-4153-41f8-84ad-f635a4c00eb4",
+    "values": []
+  },
+  "globals": {
+    "id": "93a251e2-31db-4fe3-9767-7b306ff9beed",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 10,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 112,
+      "responseMin": 9,
+      "responseMax": 294,
+      "responseSd": 104.5734191848005,
+      "dnsAverage": 5.120899999999892,
+      "dnsMin": 5.120899999999892,
+      "dnsMax": 5.120899999999892,
+      "dnsSd": 0,
+      "firstByteAverage": 106.8275799999999,
+      "firstByteMin": 7.572099999999864,
+      "firstByteMax": 273.66380000000004,
+      "firstByteSd": 98.07652634353245,
+      "started": 1796228963957,
+      "completed": 1796228964942
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 5,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "a8151995-2dee-4750-9c2c-29ba94b928a2",
+          "httpRequestId": "c841cd31-775c-4c09-a6b9-965367dd0cc9"
+        },
+        "item": {
+          "id": "99bb3ecb-c1c0-4e0c-8adc-6d45b4843853",
+          "name": "1. Ajouter un véhicule (POST)",
+          "request": {
+            "url": {
+              "path": [
+                "vehicules",
+                "ajouter"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"immatriculation\": \"123 TUN 4567\",\n  \"marque\": \"Renault\",\n  \"modele\": \"Clio\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 80,\n  \"statut\": \"DISPONIBLE\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "24c9b769-66e1-4f2e-ab2b-224779bdf185",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Statut 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Véhicule créé avec id 1', () => pm.expect(pm.response.json().id).to.eql(1));"
+                ],
+                "_lastExecutionId": "e1c54b29-271f-49d0-a6e7-8aa5430ca7ab"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8082",
+            "path": [
+              "vehicules",
+              "ajouter"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "201204ff-4ef8-4805-9598-c48eea74596e",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8082",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "160",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"immatriculation\": \"123 TUN 4567\",\n  \"marque\": \"Renault\",\n  \"modele\": \"Clio\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 80,\n  \"statut\": \"DISPONIBLE\"\n}"
+          }
+        },
+        "response": {
+          "id": "4040e731-188d-4747-a273-7175eec74973",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "175"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 16:29:24 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              105,
+              109,
+              109,
+              97,
+              116,
+              114,
+              105,
+              99,
+              117,
+              108,
+              97,
+              116,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              49,
+              50,
+              51,
+              32,
+              84,
+              85,
+              78,
+              32,
+              52,
+              53,
+              54,
+              55,
+              34,
+              44,
+              34,
+              109,
+              97,
+              114,
+              113,
+              117,
+              101,
+              34,
+              58,
+              34,
+              82,
+              101,
+              110,
+              97,
+              117,
+              108,
+              116,
+              34,
+              44,
+              34,
+              109,
+              111,
+              100,
+              101,
+              108,
+              101,
+              34,
+              58,
+              34,
+              67,
+              108,
+              105,
+              111,
+              34,
+              44,
+              34,
+              99,
+              97,
+              116,
+              101,
+              103,
+              111,
+              114,
+              105,
+              101,
+              34,
+              58,
+              34,
+              67,
+              73,
+              84,
+              65,
+              68,
+              73,
+              78,
+              69,
+              34,
+              44,
+              34,
+              116,
+              97,
+              114,
+              105,
+              102,
+              74,
+              111,
+              117,
+              114,
+              110,
+              97,
+              108,
+              105,
+              101,
+              114,
+              34,
+              58,
+              56,
+              48,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              116,
+              34,
+              58,
+              34,
+              68,
+              73,
+              83,
+              80,
+              79,
+              78,
+              73,
+              66,
+              76,
+              69,
+              34,
+              44,
+              34,
+              101,
+              113,
+              117,
+              105,
+              112,
+              101,
+              109,
+              101,
+              110,
+              116,
+              115,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              97,
+              103,
+              101,
+              110,
+              99,
+              101,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 294,
+          "responseSize": 175
+        },
+        "id": "99bb3ecb-c1c0-4e0c-8adc-6d45b4843853",
+        "assertions": [
+          {
+            "assertion": "Statut 200 OK",
+            "skipped": false
+          },
+          {
+            "assertion": "Véhicule créé avec id 1",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "6ed17bb7-c6c1-415f-9b3e-7dbc1bbf2bb6",
+          "length": 5,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "feaf8d74-010a-43d6-aa2a-4a74e998ad16"
+        },
+        "item": {
+          "id": "263778f9-d973-41dc-83d1-0d610a0739af",
+          "name": "2. Modifier un véhicule (PUT)",
+          "request": {
+            "url": {
+              "path": [
+                "vehicules",
+                "modifier"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"immatriculation\": \"123 TUN 4567\",\n  \"marque\": \"Renault\",\n  \"modele\": \"Clio\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 90,\n  \"statut\": \"DISPONIBLE\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "1a41eb9b-d612-481c-b706-60c1d869a0f3",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Statut 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Tarif passé de 80 à 90', () => pm.expect(pm.response.json().tarifJournalier).to.eql(90));"
+                ],
+                "_lastExecutionId": "258044a7-631f-4023-b9fe-20694fefdddd"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8082",
+            "path": [
+              "vehicules",
+              "modifier"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "2d1d272c-aaeb-4a8d-9458-f1f78f587606",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8082",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "171",
+              "system": true
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"id\": 1,\n  \"immatriculation\": \"123 TUN 4567\",\n  \"marque\": \"Renault\",\n  \"modele\": \"Clio\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 90,\n  \"statut\": \"DISPONIBLE\"\n}"
+          }
+        },
+        "response": {
+          "id": "159fa27b-d899-4452-b91b-13b6684ba7d6",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "173"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 16:29:24 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              105,
+              109,
+              109,
+              97,
+              116,
+              114,
+              105,
+              99,
+              117,
+              108,
+              97,
+              116,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              49,
+              50,
+              51,
+              32,
+              84,
+              85,
+              78,
+              32,
+              52,
+              53,
+              54,
+              55,
+              34,
+              44,
+              34,
+              109,
+              97,
+              114,
+              113,
+              117,
+              101,
+              34,
+              58,
+              34,
+              82,
+              101,
+              110,
+              97,
+              117,
+              108,
+              116,
+              34,
+              44,
+              34,
+              109,
+              111,
+              100,
+              101,
+              108,
+              101,
+              34,
+              58,
+              34,
+              67,
+              108,
+              105,
+              111,
+              34,
+              44,
+              34,
+              99,
+              97,
+              116,
+              101,
+              103,
+              111,
+              114,
+              105,
+              101,
+              34,
+              58,
+              34,
+              67,
+              73,
+              84,
+              65,
+              68,
+              73,
+              78,
+              69,
+              34,
+              44,
+              34,
+              116,
+              97,
+              114,
+              105,
+              102,
+              74,
+              111,
+              117,
+              114,
+              110,
+              97,
+              108,
+              105,
+              101,
+              114,
+              34,
+              58,
+              57,
+              48,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              116,
+              34,
+              58,
+              34,
+              68,
+              73,
+              83,
+              80,
+              79,
+              78,
+              73,
+              66,
+              76,
+              69,
+              34,
+              44,
+              34,
+              101,
+              113,
+              117,
+              105,
+              112,
+              101,
+              109,
+              101,
+              110,
+              116,
+              115,
+              34,
+              58,
+              91,
+              93,
+              44,
+              34,
+              97,
+              103,
+              101,
+              110,
+              99,
+              101,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 82,
+          "responseSize": 173
+        },
+        "id": "263778f9-d973-41dc-83d1-0d610a0739af",
+        "assertions": [
+          {
+            "assertion": "Statut 200 OK",
+            "skipped": false
+          },
+          {
+            "assertion": "Tarif passé de 80 à 90",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "6480a367-330e-4fe8-baca-7919f02b92d0",
+          "length": 5,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "e256ae59-9b1f-412f-be72-1fa1da0bcb06"
+        },
+        "item": {
+          "id": "11a69355-1b13-43a8-8198-768a661c4018",
+          "name": "3. Afficher tous les véhicules (GET)",
+          "request": {
+            "url": {
+              "path": [
+                "vehicules",
+                "all"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "80a961bf-2b98-4ff2-b36a-d308952eeb1e",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Statut 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('La liste contient le tarif modifié (90)', () => pm.expect(pm.response.json()[0].tarifJournalier).to.eql(90));"
+                ],
+                "_lastExecutionId": "1573eb5f-feab-4639-aa24-9d0037018f88"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8082",
+            "path": [
+              "vehicules",
+              "all"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "5d8f0e8b-f257-4b8b-9962-5581ae4ca8b3",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8082",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "6e472ba1-dd38-4c67-8773-76e8416195e1",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "178"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 16:29:24 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              105,
+              109,
+              109,
+              97,
+              116,
+              114,
+              105,
+              99,
+              117,
+              108,
+              97,
+              116,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              49,
+              50,
+              51,
+              32,
+              84,
+              85,
+              78,
+              32,
+              52,
+              53,
+              54,
+              55,
+              34,
+              44,
+              34,
+              109,
+              97,
+              114,
+              113,
+              117,
+              101,
+              34,
+              58,
+              34,
+              82,
+              101,
+              110,
+              97,
+              117,
+              108,
+              116,
+              34,
+              44,
+              34,
+              109,
+              111,
+              100,
+              101,
+              108,
+              101,
+              34,
+              58,
+              34,
+              67,
+              108,
+              105,
+              111,
+              34,
+              44,
+              34,
+              99,
+              97,
+              116,
+              101,
+              103,
+              111,
+              114,
+              105,
+              101,
+              34,
+              58,
+              34,
+              67,
+              73,
+              84,
+              65,
+              68,
+              73,
+              78,
+              69,
+              34,
+              44,
+              34,
+              116,
+              97,
+              114,
+              105,
+              102,
+              74,
+              111,
+              117,
+              114,
+              110,
+              97,
+              108,
+              105,
+              101,
+              114,
+              34,
+              58,
+              57,
+              48,
+              46,
+              48,
+              48,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              116,
+              34,
+              58,
+              34,
+              68,
+              73,
+              83,
+              80,
+              79,
+              78,
+              73,
+              66,
+              76,
+              69,
+              34,
+              44,
+              34,
+              101,
+              113,
+              117,
+              105,
+              112,
+              101,
+              109,
+              101,
+              110,
+              116,
+              115,
+              34,
+              58,
+              91,
+              93,
+              44,
+              34,
+              97,
+              103,
+              101,
+              110,
+              99,
+              101,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 154,
+          "responseSize": 178
+        },
+        "id": "11a69355-1b13-43a8-8198-768a661c4018",
+        "assertions": [
+          {
+            "assertion": "Statut 200 OK",
+            "skipped": false
+          },
+          {
+            "assertion": "La liste contient le tarif modifié (90)",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "fb07a58e-413b-449c-b5f2-e079b02ab323",
+          "length": 5,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "d1c6c4ad-8afa-41b2-a9a3-7cb0069129de"
+        },
+        "item": {
+          "id": "e93a790f-63d1-4ec1-85e1-bb3ad68c4ff9",
+          "name": "4. Afficher un véhicule par id (GET)",
+          "request": {
+            "url": {
+              "path": [
+                "vehicules",
+                "1"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "d3baf457-7037-46c4-8c6b-2624749af5eb",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Statut 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Véhicule d\\'id 1 renvoyé', () => pm.expect(pm.response.json().id).to.eql(1));"
+                ],
+                "_lastExecutionId": "0e64220e-61c4-43bf-9988-fd14c80153c7"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8082",
+            "path": [
+              "vehicules",
+              "1"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "fed9dda4-00f1-4724-9540-f82a11fc702b",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8082",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "5a93563e-9e65-4d1d-bdf4-293982588399",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "176"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 16:29:24 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              105,
+              109,
+              109,
+              97,
+              116,
+              114,
+              105,
+              99,
+              117,
+              108,
+              97,
+              116,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              49,
+              50,
+              51,
+              32,
+              84,
+              85,
+              78,
+              32,
+              52,
+              53,
+              54,
+              55,
+              34,
+              44,
+              34,
+              109,
+              97,
+              114,
+              113,
+              117,
+              101,
+              34,
+              58,
+              34,
+              82,
+              101,
+              110,
+              97,
+              117,
+              108,
+              116,
+              34,
+              44,
+              34,
+              109,
+              111,
+              100,
+              101,
+              108,
+              101,
+              34,
+              58,
+              34,
+              67,
+              108,
+              105,
+              111,
+              34,
+              44,
+              34,
+              99,
+              97,
+              116,
+              101,
+              103,
+              111,
+              114,
+              105,
+              101,
+              34,
+              58,
+              34,
+              67,
+              73,
+              84,
+              65,
+              68,
+              73,
+              78,
+              69,
+              34,
+              44,
+              34,
+              116,
+              97,
+              114,
+              105,
+              102,
+              74,
+              111,
+              117,
+              114,
+              110,
+              97,
+              108,
+              105,
+              101,
+              114,
+              34,
+              58,
+              57,
+              48,
+              46,
+              48,
+              48,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              116,
+              34,
+              58,
+              34,
+              68,
+              73,
+              83,
+              80,
+              79,
+              78,
+              73,
+              66,
+              76,
+              69,
+              34,
+              44,
+              34,
+              101,
+              113,
+              117,
+              105,
+              112,
+              101,
+              109,
+              101,
+              110,
+              116,
+              115,
+              34,
+              58,
+              91,
+              93,
+              44,
+              34,
+              97,
+              103,
+              101,
+              110,
+              99,
+              101,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 9,
+          "responseSize": 176
+        },
+        "id": "e93a790f-63d1-4ec1-85e1-bb3ad68c4ff9",
+        "assertions": [
+          {
+            "assertion": "Statut 200 OK",
+            "skipped": false
+          },
+          {
+            "assertion": "Véhicule d'id 1 renvoyé",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "d88bb537-c8c9-4bdb-9061-10115dd8f322",
+          "length": 5,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "897109c8-fcd3-43fa-b4ef-9ec63d77ab0b"
+        },
+        "item": {
+          "id": "5fd56f26-d908-4f41-b5b6-aead2b69d170",
+          "name": "5. Supprimer un véhicule (DELETE)",
+          "request": {
+            "url": {
+              "path": [
+                "vehicules",
+                "supprimer",
+                "1"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "2a556718-740c-4230-aa98-e4d9a50fda58",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Statut 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Réponse vide', () => pm.expect(pm.response.text()).to.eql(''));"
+                ],
+                "_lastExecutionId": "3ad75947-1b2f-4a6b-bb00-87c9c889fcf3"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8082",
+            "path": [
+              "vehicules",
+              "supprimer",
+              "1"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "320bcc67-5026-4a03-b759-8bda608f9607",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8082",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "DELETE"
+        },
+        "response": {
+          "id": "4a24bd88-0830-43b7-921b-2d0b35559c07",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Length",
+              "value": "0"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 02 Dec 2026 16:29:24 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": []
+          },
+          "cookie": [],
+          "responseTime": 21,
+          "responseSize": 0
+        },
+        "id": "5fd56f26-d908-4f41-b5b6-aead2b69d170",
+        "assertions": [
+          {
+            "assertion": "Statut 200 OK",
+            "skipped": false
+          },
+          {
+            "assertion": "Réponse vide",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 702
+    },
+    "failures": [],
+    "error": null
+  }
+}

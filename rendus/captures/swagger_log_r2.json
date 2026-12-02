@@ -1,0 +1,8 @@
+[
+  {
+    "capture": "r2_post_agence_vehicules",
+    "op": "ajouterAgenceEtAffecterVehicules",
+    "status": "200",
+    "response": "{\n  \"id\": 5,\n  \"nom\": \"AutoLoc Sousse\",\n  \"ville\": \"Sousse\",\n  \"adresse\": \"Boulevard du 14 Janvier, Sousse\",\n  \"telephone\": \"73 300 400\",\n  \"vehicules\": [\n    {\n      \"id\": 2,\n      \"immatriculation\": \"198 TUN 3321\",\n      \"marque\": \"Kia\",\n      \"modele\": \"Picanto\",\n      \"categorie\": \"CITADINE\",\n      \"tarifJournalier\": 70,\n      \"statut\": \"DISPONIBLE\",\n      \"equipements\": null\n    },\n    {\n      \"id\": 3,\n      \"immatriculation\": \"230 TUN 1150\",\n      \"marque\": \"Hyundai\",\n      \"modele\": \"Tucson\",\n      \"categorie\": \"SUV\",\n      \"tarifJournalier\": 160,\n      \"statut\": \"DISPONIBLE\",\n      \"equipements\": null\n    }\n  ]\n}"
+  }
+]

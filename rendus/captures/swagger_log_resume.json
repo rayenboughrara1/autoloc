@@ -1,0 +1,44 @@
+[
+  {
+    "capture": "r1_get_employe_1",
+    "op": "getEmployeById",
+    "status": "200",
+    "response": "{\n  \"id\": 1,\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Sami\",\n  \"role\": \"AGENT\",\n  \"agence\": {\n    \"id\": 4,\n    \"nom\": \"AutoLoc Sfax\",\n    \"ville\": \"Sfax\",\n    \"adresse\": \"Route de Tunis km 2, Sfax\",\n    \"telephone\": \"74 400 500\"\n  }\n}"
+  },
+  {
+    "capture": "r1_put_desaffecter",
+    "op": "desaffecterEmploye",
+    "status": "200",
+    "response": "{\n  \"id\": 1,\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Sami\",\n  \"role\": \"AGENT\",\n  \"agence\": null\n}"
+  },
+  {
+    "capture": "r1_put_affecter",
+    "op": "affecterEmploye",
+    "status": "200",
+    "response": "{\n  \"id\": 1,\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Sami\",\n  \"role\": \"AGENT\",\n  \"agence\": {\n    \"id\": 2,\n    \"nom\": \"AutoLoc Tunis\",\n    \"ville\": \"Tunis\",\n    \"adresse\": \"12 Avenue de la Liberté, Tunis\",\n    \"telephone\": \"71 800 200\"\n  }\n}"
+  },
+  {
+    "capture": "r2_post_agence_vehicules",
+    "op": "ajouterAgenceEtAffecterVehicules",
+    "status": "400\nUndocumented",
+    "response": "{\n  \"timestamp\": \"2026-12-02T16:31:38.243Z\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"path\": \"/agences/ajouter-avec-vehicules\"\n}"
+  },
+  {
+    "capture": "r3_post_equipement",
+    "op": "ajouterEquipement",
+    "status": "200",
+    "response": "{\n  \"id\": 1,\n  \"libelle\": \"Siège bébé\"\n}"
+  },
+  {
+    "capture": "r3_put_affecter_equipement",
+    "op": "affecterEquipement",
+    "status": "200",
+    "response": "{\n  \"id\": 1,\n  \"immatriculation\": \"215 TUN 8841\",\n  \"marque\": \"Peugeot\",\n  \"modele\": \"308\",\n  \"categorie\": \"BERLINE\",\n  \"tarifJournalier\": 135,\n  \"statut\": \"LOUE\",\n  \"equipements\": [\n    {\n      \"id\": 1,\n      \"libelle\": \"Siège bébé\"\n    }\n  ],\n  \"agence\": {\n    \"id\": 2,\n    \"nom\": \"AutoLoc Tunis\",\n    \"ville\": \"Tunis\",\n    \"adresse\": \"12 Avenue de la Liberté, Tunis\",\n    \"telephone\": \"71 800 200\"\n  }\n}"
+  },
+  {
+    "capture": "r3_put_desaffecter_equipement",
+    "op": "desaffecterEquipement",
+    "status": "200",
+    "response": "{\n  \"id\": 1,\n  \"immatriculation\": \"215 TUN 8841\",\n  \"marque\": \"Peugeot\",\n  \"modele\": \"308\",\n  \"categorie\": \"BERLINE\",\n  \"tarifJournalier\": 135,\n  \"statut\": \"LOUE\",\n  \"equipements\": [],\n  \"agence\": {\n    \"id\": 2,\n    \"nom\": \"AutoLoc Tunis\",\n    \"ville\": \"Tunis\",\n    \"adresse\": \"12 Avenue de la Liberté, Tunis\",\n    \"telephone\": \"71 800 200\"\n  }\n}"
+  }
+]
