@@ -105,12 +105,12 @@ Base de données relationnelle
 ## Lancer le projet
 
 ```bash
-git clone https://github.com/asma7898/autoloc.git
+git clone https://github.com/rayenboughrara1/autoloc.git
 cd autoloc
 ./mvnw spring-boot:run
 ```
 
-L'application démarre par défaut sur le port configuré dans `application.properties`, avec une base MySQL (`autoloc_db`, créée automatiquement si elle n'existe pas).
+L'application démarre sur le port **8082** (configuré dans `application.properties`), avec une base MySQL (`autoloc_db` sur `localhost:3307`, créée automatiquement si elle n'existe pas). La documentation Swagger est accessible sur http://localhost:8082/swagger-ui.html.
 
 ---
 *Projet réalisé dans le cadre de l'UP ASI — ESPRIT (Honoris United Universities), année 2026-2027.*
